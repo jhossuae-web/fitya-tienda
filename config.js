@@ -3,12 +3,12 @@
 // Tambien puedes usar admin.html para generarlo con un formulario.
 
 const CONFIG = {
-  tienda: "Mi Tienda Fit",
-  eslogan: "Suplementos deportivos para rendir mas",
+  tienda: "FITYA",
+  eslogan: "Tu suplemento, directo a tu WhatsApp.",
 
   // WhatsApp: solo numeros, con codigo de pais y sin el signo +
-  // Ejemplo Mexico: 5215512345678  |  Ejemplo Colombia: 573001234567
-  whatsapp: "5210000000000",
+  // Ejemplo Bolivia: 59171234567
+  whatsapp: "59171369489",
 
   // Textos del mensaje que le llega a tu WhatsApp
   mensajeInicio: "Hola, quiero hacer este pedido:",
@@ -18,9 +18,17 @@ const CONFIG = {
   moneda: "Bs",
   envioGratisDesde: 0, // 0 = desactivado. Ejemplo: 1000 muestra una barra de envio gratis
 
-  // Colores
-  colorPrincipal: "#ff5a1f",
-  colorOscuro: "#0f172a",
+  // Textos de la tienda
+  aviso: "Envio gratis hasta 4to anillo en tu primer pedido",
+  subtitulo: "Arma tu pedido, envialo por WhatsApp y coordinamos la entrega en Santa Cruz. Sin registrarte, sin pagar en la web.",
+  ciudad: "Santa Cruz de la Sierra",
+  pagos: "QR, efectivo contra entrega o transferencia",
+  mayoristas: "Precios por mayor para gimnasios y revendedores",
+
+  // Colores (morado de la marca y acento amarillo)
+  colorPrincipal: "#4104a0",
+  colorOscuro: "#0b0a12",
+  colorAcento: "#fbae17",
 
   // Metricas digitales (deja vacio lo que no uses)
   ga4: "",        // Ejemplo: G-XXXXXXXXXX

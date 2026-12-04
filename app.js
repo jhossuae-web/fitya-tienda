@@ -74,9 +74,13 @@
   }
 
   /* ---------- Catalogo ---------- */
-  function visual(p, clase) {
-    return p.imagen
-      ? '<img src="' + esc(p.imagen) + '" alt="' + esc(p.nombre) + '" loading="lazy">'
+  function fotoDe(p, v) {
+    return (p.imagenes && v && p.imagenes[v]) || p.imagen || "";
+  }
+  function visual(p, clase, v) {
+    const f = fotoDe(p, v);
+    return f
+      ? '<img src="' + esc(f) + '" alt="' + esc(p.nombre) + '" loading="lazy">'
       : '<span class="' + (clase || "emoji") + '">' + esc(p.emoji || "🛍️") + "</span>";
   }
 
@@ -100,7 +104,7 @@
         ? '<select data-var="' + esc(p.id) + '" aria-label="Opcion">' + p.variantes.map((v) => "<option>" + esc(v) + "</option>").join("") + "</select>"
         : "";
       return '<article class="tarjeta" style="animation-delay:' + n * 40 + 'ms">' +
-        '<div class="foto">' + (p.etiqueta ? '<span class="etiqueta">' + esc(p.etiqueta) + "</span>" : "") + visual(p) + "</div>" +
+        '<div class="foto" data-foto="' + esc(p.id) + '">' + (p.etiqueta ? '<span class="etiqueta">' + esc(p.etiqueta) + "</span>" : "") + visual(p, "", p.variantes && p.variantes[0]) + "</div>" +
         '<div class="cuerpo"><span class="categoria">' + esc(p.categoria) + (p.marca ? " · " + esc(p.marca) : "") + "</span><h3>" + esc(p.nombre) + "</h3>" +
         '<p class="desc">' + esc(p.descripcion) + "</p>" + vars +
         '<div class="precio">' + money(p.precio) + "</div>" +
@@ -132,7 +136,7 @@
       $("#carritoPie").style.display = "";
       lista.innerHTML = carrito.map((it, idx) => {
         const p = porId(it.id);
-        return '<div class="item"><div class="mini">' + visual(p, "") + "</div><div><b>" + esc(p.nombre) + "</b>" +
+        return '<div class="item"><div class="mini">' + visual(p, "", it.variante) + "</div><div><b>" + esc(p.nombre) + "</b>" +
           (it.variante ? "<small>" + esc(it.variante) + "</small>" : "") +
           '<div class="cantidad"><button data-menos="' + idx + '" aria-label="Menos">−</button><span>' + it.qty +
           '</span><button data-mas="' + idx + '" aria-label="Mas">+</button></div></div>' +
@@ -219,6 +223,15 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarCarrito(); });
   $("#vaciar").addEventListener("click", () => { carrito = []; guardar(); renderCarrito(); });
   $("#buscar").addEventListener("input", (e) => { busqueda = e.target.value.trim().toLowerCase(); renderProductos(); });
+  document.addEventListener("change", (e) => {
+    const id = e.target.dataset && e.target.dataset.var;
+    if (!id) return;
+    const p = porId(id), f = fotoDe(p, e.target.value);
+    const caja = document.querySelector('[data-foto="' + id + '"]');
+    if (!caja || !f) return;
+    const img = caja.querySelector("img");
+    if (img) img.src = f;
+  });
   $("#orden").addEventListener("change", (e) => { orden = e.target.value; renderProductos(); });
 
   $("#enviarPedido").addEventListener("click", () => {
@@ -244,6 +257,12 @@
     $("#logo").textContent = CONFIG.tienda;
     $("#pieTienda").textContent = CONFIG.tienda;
     $("#heroTitulo").textContent = CONFIG.eslogan;
+    if (CONFIG.subtitulo) $("#heroTexto").textContent = CONFIG.subtitulo;
+    if (CONFIG.aviso) { $("#avisoTop").textContent = CONFIG.aviso; $("#avisoTop").hidden = false; }
+    if (CONFIG.ciudad) $("#bCiudad").textContent = "En " + CONFIG.ciudad;
+    if (CONFIG.pagos) $("#bPagos").textContent = CONFIG.pagos;
+    if (CONFIG.mayoristas) $("#bMayor").textContent = CONFIG.mayoristas;
+    if (CONFIG.colorAcento) r.setProperty("--acento2", CONFIG.colorAcento);
     cargarMetricas();
     renderChips();
     renderProductos();

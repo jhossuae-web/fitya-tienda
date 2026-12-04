@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tienda de suplementos deportivos</title>
   <meta name="description" content="Suplementos deportivos. Arma tu carrito y compra por WhatsApp.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+
+  <div class="aviso-top" id="avisoTop" hidden></div>
 
   <header class="barra">
     <div class="contenedor barra-interna">
@@ -28,16 +31,17 @@
       <div class="hero-caja">
         <p class="hero-etiqueta">Compra directa por WhatsApp</p>
         <h1 id="heroTitulo">Suplementos deportivos para rendir mas</h1>
-        <p class="hero-texto">Elige tus productos, arma tu carrito y envia tu pedido a nuestro WhatsApp en un solo toque.</p>
+        <p class="hero-texto" id="heroTexto">Elige tus productos, arma tu carrito y envia tu pedido a nuestro WhatsApp en un solo toque.</p>
         <div class="hero-botones">
           <a href="#catalogo" class="btn btn-principal">Ver productos</a>
           <button class="btn btn-claro" id="heroWsp">Hablar por WhatsApp</button>
         </div>
       </div>
       <ul class="beneficios">
-        <li><span>🛒</span><div><b>Carrito rapido</b><small>Agrega y listo</small></div></li>
-        <li><span>💬</span><div><b>Pedido por WhatsApp</b><small>Sin registros</small></div></li>
-        <li><span>✅</span><div><b>Productos originales</b><small>Calidad garantizada</small></div></li>
+        <li><span>🚚</span><div><b>Delivery</b><small id="bCiudad">En tu ciudad</small></div></li>
+        <li><span>💳</span><div><b>Pagas como quieras</b><small id="bPagos">QR, efectivo o transferencia</small></div></li>
+        <li><span>💬</span><div><b>Te asesoramos</b><small>Por WhatsApp, sin compromiso</small></div></li>
+        <li><span>📦</span><div><b>Precios por mayor</b><small id="bMayor">Para gimnasios y revendedores</small></div></li>
       </ul>
     </section>
 

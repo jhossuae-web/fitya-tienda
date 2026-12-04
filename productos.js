@@ -1,7 +1,7 @@
 // CATALOGO DE PRODUCTOS
 // Precios en Bolivianos (Bs), precio de venta final al publico.
 // Origen: catalogo Ovoprot, lista Pronabol (precio sugerido) y creatinas publicadas en nutrexplosion.com.
-// Campos: id (unico), nombre, categoria, marca, precio, descripcion, emoji, imagen (URL opcional),
+// Campos: id (unico), nombre, categoria, marca, precio, descripcion, emoji, imagen (ruta o URL opcional), imagenes (foto por variante, opcional),
 // variantes (sabores, opcional), etiqueta (opcional)
 
 const PRODUCTOS = [
@@ -13,14 +13,20 @@ const PRODUCTOS = [
     "precio": 320,
     "descripcion": "Proteina de albumina de huevo. 32 servicios de 30 g, libre de lactosa y de gluten, con los 9 aminoacidos esenciales.",
     "emoji": "🥚",
-    "imagen": "",
+    "imagen": "img/productos/ovoproteinfrutilla960.webp",
     "variantes": [
       "Frutilla",
       "Chocolate",
       "Vainilla",
       "Neutra"
     ],
-    "etiqueta": "Industria boliviana"
+    "etiqueta": "Industria boliviana",
+    "imagenes": {
+      "Frutilla": "img/productos/ovoproteinfrutilla960.webp",
+      "Chocolate": "img/productos/ovoproteinchocolate960.webp",
+      "Vainilla": "img/productos/ovoproteinvainilla960.webp",
+      "Neutra": "img/productos/ovoproteinneutra960.webp"
+    }
   },
   {
     "id": "ovo480",
@@ -30,12 +36,16 @@ const PRODUCTOS = [
     "precio": 170,
     "descripcion": "Proteina de albumina de huevo con 60% albumina, 20% colageno hidrolizado y 20% whey. Libre de lactosa y de gluten.",
     "emoji": "🥚",
-    "imagen": "",
+    "imagen": "img/productos/ovoproteinchocolate480.webp",
     "variantes": [
       "Chocolate",
       "Frutilla"
     ],
-    "etiqueta": "Industria boliviana"
+    "etiqueta": "Industria boliviana",
+    "imagenes": {
+      "Chocolate": "img/productos/ovoproteinchocolate480.webp",
+      "Frutilla": "img/productos/ovoproteinfrutilla480.webp"
+    }
   },
   {
     "id": "ovobar",
@@ -45,12 +55,16 @@ const PRODUCTOS = [
     "precio": 15,
     "descripcion": "Barra proteica con 10.1 g de proteina por unidad. Ideal para llevar.",
     "emoji": "🍫",
-    "imagen": "",
+    "imagen": "img/productos/ovobarrachocolate.webp",
     "variantes": [
       "Chocolate",
       "Frutilla"
     ],
-    "etiqueta": ""
+    "etiqueta": "",
+    "imagenes": {
+      "Chocolate": "img/productos/ovobarrachocolate.webp",
+      "Frutilla": "img/productos/ovobarrafrutilla.webp"
+    }
   },
   {
     "id": "ovocrea",
@@ -60,7 +74,7 @@ const PRODUCTOS = [
     "precio": 280,
     "descripcion": "Pureza farmaceutica mayor o igual a 99.5%. Dosis de 5 g diarios.",
     "emoji": "💪",
-    "imagen": "",
+    "imagen": "img/productos/ovocreatina300.webp",
     "variantes": [],
     "etiqueta": ""
   },
