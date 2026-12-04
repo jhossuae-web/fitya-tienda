@@ -100,7 +100,7 @@
   function dibujar() {
     $("#listaProd").innerHTML = items.map(function (p, i) {
       return '<div class="prod" data-i="' + i + '"><div class="campos">' +
-        campo(i, "nombre", "Nombre", p.nombre) + campo(i, "categoria", "Categoria", p.categoria) +
+        campo(i, "nombre", "Nombre", p.nombre) + campo(i, "categoria", "Categoria", p.categoria) + campo(i, "marca", "Marca", p.marca) +
         campo(i, "precio", "Precio", p.precio, "number") + campo(i, "emoji", "Emoji", p.emoji) +
         campo(i, "etiqueta", "Etiqueta (Nuevo, Oferta)", p.etiqueta) +
         campo(i, "imagen", "URL de imagen (opcional)", p.imagen) +
@@ -125,7 +125,7 @@
     if (e.target.dataset.del != null && confirm("Eliminar este producto?")) { items.splice(+e.target.dataset.del, 1); dibujar(); }
   });
   $("#nuevo").addEventListener("click", function () {
-    items.push({ id: "p" + Date.now().toString(36), nombre: "Nuevo producto", categoria: "General", precio: 0, descripcion: "", emoji: "🛍️", imagen: "", variantes: [], etiqueta: "" });
+    items.push({ id: "p" + Date.now().toString(36), nombre: "Nuevo producto", categoria: "General", marca: "", precio: 0, descripcion: "", emoji: "🛍️", imagen: "", variantes: [], etiqueta: "" });
     dibujar();
     window.scrollTo(0, document.body.scrollHeight);
   });

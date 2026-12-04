@@ -15,7 +15,7 @@ const CONFIG = {
   mensajeFin: "Quedo atento a la confirmacion, gracias.",
   mensajeConsulta: "Hola, tengo una consulta sobre sus suplementos.",
 
-  moneda: "$",
+  moneda: "Bs",
   envioGratisDesde: 0, // 0 = desactivado. Ejemplo: 1000 muestra una barra de envio gratis
 
   // Colores

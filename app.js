@@ -4,7 +4,7 @@
   /* ---------- Utilidades ---------- */
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const money = (n) => CONFIG.moneda + Number(n).toLocaleString("es", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  const money = (n) => CONFIG.moneda + (/[A-Za-z]$/.test(CONFIG.moneda) ? " " : "") + Number(n).toLocaleString("es", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
   const porId = (id) => PRODUCTOS.find((p) => p.id === id);
 
   /* ---------- Metricas ---------- */
@@ -89,7 +89,7 @@
 
   function renderProductos() {
     let lista = PRODUCTOS.filter((p) => (categoria === "Todos" || p.categoria === categoria) &&
-      (p.nombre + " " + p.descripcion + " " + p.categoria).toLowerCase().includes(busqueda));
+      (p.nombre + " " + p.descripcion + " " + p.categoria + " " + (p.marca || "")).toLowerCase().includes(busqueda));
     if (orden === "menor") lista.sort((a, b) => a.precio - b.precio);
     if (orden === "mayor") lista.sort((a, b) => b.precio - a.precio);
     if (orden === "az") lista.sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
@@ -101,7 +101,7 @@
         : "";
       return '<article class="tarjeta" style="animation-delay:' + n * 40 + 'ms">' +
         '<div class="foto">' + (p.etiqueta ? '<span class="etiqueta">' + esc(p.etiqueta) + "</span>" : "") + visual(p) + "</div>" +
-        '<div class="cuerpo"><span class="categoria">' + esc(p.categoria) + "</span><h3>" + esc(p.nombre) + "</h3>" +
+        '<div class="cuerpo"><span class="categoria">' + esc(p.categoria) + (p.marca ? " · " + esc(p.marca) : "") + "</span><h3>" + esc(p.nombre) + "</h3>" +
         '<p class="desc">' + esc(p.descripcion) + "</p>" + vars +
         '<div class="precio">' + money(p.precio) + "</div>" +
         '<div class="acciones"><button class="agregar" data-add="' + esc(p.id) + '">Agregar</button>' +
