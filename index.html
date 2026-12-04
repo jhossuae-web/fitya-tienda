@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda de suplementos deportivos</title>
+  <meta name="description" content="Suplementos deportivos. Arma tu carrito y compra por WhatsApp.">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header class="barra">
+    <div class="contenedor barra-interna">
+      <a class="logo" href="#inicio" id="logo">Mi Tienda Fit</a>
+      <div class="buscador">
+        <input type="search" id="buscar" placeholder="Buscar suplementos..." aria-label="Buscar productos">
+      </div>
+      <button class="btn-carrito" id="abrirCarrito" aria-label="Abrir carrito">
+        <span>🛒</span>
+        <span class="texto-carrito">Carrito</span>
+        <span class="contador" id="contador">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero contenedor" id="inicio">
+      <div class="hero-caja">
+        <p class="hero-etiqueta">Compra directa por WhatsApp</p>
+        <h1 id="heroTitulo">Suplementos deportivos para rendir mas</h1>
+        <p class="hero-texto">Elige tus productos, arma tu carrito y envia tu pedido a nuestro WhatsApp en un solo toque.</p>
+        <div class="hero-botones">
+          <a href="#catalogo" class="btn btn-principal">Ver productos</a>
+          <button class="btn btn-claro" id="heroWsp">Hablar por WhatsApp</button>
+        </div>
+      </div>
+      <ul class="beneficios">
+        <li><span>🛒</span><div><b>Carrito rapido</b><small>Agrega y listo</small></div></li>
+        <li><span>💬</span><div><b>Pedido por WhatsApp</b><small>Sin registros</small></div></li>
+        <li><span>✅</span><div><b>Productos originales</b><small>Calidad garantizada</small></div></li>
+      </ul>
+    </section>
+
+    <section class="contenedor" id="catalogo">
+      <div class="catalogo-cabecera">
+        <h2>Catalogo</h2>
+        <select id="orden" aria-label="Ordenar productos">
+          <option value="">Ordenar</option>
+          <option value="menor">Precio menor</option>
+          <option value="mayor">Precio mayor</option>
+          <option value="az">Nombre A a Z</option>
+        </select>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="grilla" id="grilla"></div>
+      <p class="vacio" id="sinResultados" hidden>No encontramos productos con esa busqueda.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <b id="pieTienda">Mi Tienda Fit</b>
+      <span>Pedidos por WhatsApp. Confirmamos disponibilidad y envio por el mismo chat.</span>
+    </div>
+  </footer>
+
+  <!-- Boton flotante de WhatsApp -->
+  <button class="wsp-flotante" id="wspFlotante" aria-label="Escribir por WhatsApp">
+    <span class="wsp-icono">💬</span>
+  </button>
+
+  <!-- Carrito lateral -->
+  <div class="fondo" id="fondo" hidden></div>
+  <aside class="carrito" id="carrito" aria-hidden="true" aria-label="Carrito de compras">
+    <div class="carrito-cab">
+      <h3>Tu carrito</h3>
+      <button class="cerrar" id="cerrarCarrito" aria-label="Cerrar carrito">✕</button>
+    </div>
+
+    <div class="envio" id="envio" hidden>
+      <small id="envioTexto"></small>
+      <div class="barra-envio"><div id="envioBarra"></div></div>
+    </div>
+
+    <div class="carrito-lista" id="carritoLista"></div>
+
+    <div class="carrito-pie" id="carritoPie">
+      <div class="total"><span>Total</span><b id="total">$0</b></div>
+      <input type="text" id="cliNombre" placeholder="Tu nombre (opcional)" autocomplete="name">
+      <input type="text" id="cliDireccion" placeholder="Direccion o ciudad (opcional)" autocomplete="street-address">
+      <textarea id="cliNotas" rows="2" placeholder="Notas del pedido (opcional)"></textarea>
+      <button class="btn btn-wsp" id="enviarPedido">Enviar pedido por WhatsApp</button>
+      <button class="btn-texto" id="vaciar">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="productos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

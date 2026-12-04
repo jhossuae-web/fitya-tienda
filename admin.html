@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de la tienda</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    body { padding: 24px 0 60px; }
+    .panel { background: #fff; border-radius: 24px; box-shadow: var(--sombra); padding: 24px; margin-bottom: 22px; }
+    .panel h2 { margin-bottom: 4px; }
+    .panel > p { color: var(--suave); margin-bottom: 16px; }
+    .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: .88rem; }
+    label small { font-weight: 400; color: var(--suave); }
+    input, textarea, select { padding: 10px 14px; border-radius: 14px; border: 1px solid var(--borde); background: var(--fondo); width: 100%; }
+    input:focus, textarea:focus { outline: none; border-color: var(--acento); background: #fff; }
+    .prod { background: var(--fondo); border-radius: 20px; padding: 16px; margin-bottom: 14px; transition: box-shadow .2s; }
+    .prod:hover { box-shadow: var(--sombra); }
+    .prod .campos { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    .fila { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn-borrar { background: #fee2e2; color: #b91c1c; padding: 10px 18px; border-radius: 999px; font-weight: 700; }
+    .btn-borrar:hover { background: #ef4444; color: #fff; }
+    .paso { background: #fff7ed; border-radius: 16px; padding: 14px 18px; margin-bottom: 22px; }
+    a.volver { color: var(--acento); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+<div class="contenedor">
+  <p><a class="volver" href="index.html">← Volver a la tienda</a></p>
+  <h1 style="margin:10px 0 16px">Panel de la tienda</h1>
+
+  <div class="paso">
+    <b>Como se usa:</b> cambia los datos aqui, pulsa <b>Descargar archivos</b>, y sube <code>config.js</code> y <code>productos.js</code>
+    a tu repositorio en GitHub reemplazando los anteriores. En pocos minutos la tienda se actualiza.
+  </div>
+
+  <section class="panel">
+    <h2>WhatsApp y mensaje</h2>
+    <p>El numero donde recibes los pedidos y el texto del mensaje.</p>
+    <div class="campos">
+      <label>Numero de WhatsApp <small>Solo numeros con codigo de pais, sin +. Ej: 5215512345678</small><input id="whatsapp"></label>
+      <label>Nombre de la tienda<input id="tienda"></label>
+      <label>Eslogan<input id="eslogan"></label>
+      <label>Inicio del mensaje<input id="mensajeInicio"></label>
+      <label>Final del mensaje<input id="mensajeFin"></label>
+      <label>Mensaje de consulta (boton flotante)<input id="mensajeConsulta"></label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Diseno y ventas</h2>
+    <div class="campos">
+      <label>Simbolo de moneda<input id="moneda"></label>
+      <label>Envio gratis desde <small>0 = desactivado</small><input id="envioGratisDesde" type="number" min="0"></label>
+      <label>Color principal<input id="colorPrincipal" type="color"></label>
+      <label>Color oscuro<input id="colorOscuro" type="color"></label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Metricas digitales</h2>
+    <p>Deja vacio lo que no uses. Mide visitas, productos agregados al carrito y pedidos enviados por WhatsApp.</p>
+    <div class="campos">
+      <label>Google Analytics 4 <small>Ej: G-XXXXXXXXXX</small><input id="ga4"></label>
+      <label>Meta Pixel (Facebook e Instagram)<input id="metaPixel"></label>
+      <label>Microsoft Clarity (mapas de calor)<input id="clarity"></label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Productos</h2>
+    <p>Las variantes se separan con coma (sabores o tamanos). La imagen es opcional: si queda vacia se usa el emoji.</p>
+    <div id="listaProd"></div>
+    <button class="btn btn-principal" id="nuevo">+ Agregar producto</button>
+  </section>
+
+  <section class="panel">
+    <h2>Guardar cambios</h2>
+    <p>Los archivos se descargan listos para subir a GitHub.</p>
+    <div class="fila">
+      <button class="btn btn-principal" id="descargar">Descargar archivos</button>
+      <button class="btn btn-claro" id="restaurar" style="border:1px solid var(--borde)">Descartar cambios</button>
+    </div>
+  </section>
+</div>
+
+<script src="config.js"></script>
+<script src="productos.js"></script>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var CAMPOS = ["whatsapp","tienda","eslogan","mensajeInicio","mensajeFin","mensajeConsulta","moneda","envioGratisDesde","colorPrincipal","colorOscuro","ga4","metaPixel","clarity"];
+  var items = JSON.parse(JSON.stringify(PRODUCTOS));
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+
+  function cargarConfig() { CAMPOS.forEach(function (k) { $("#" + k).value = CONFIG[k] == null ? "" : CONFIG[k]; }); }
+
+  function dibujar() {
+    $("#listaProd").innerHTML = items.map(function (p, i) {
+      return '<div class="prod" data-i="' + i + '"><div class="campos">' +
+        campo(i, "nombre", "Nombre", p.nombre) + campo(i, "categoria", "Categoria", p.categoria) +
+        campo(i, "precio", "Precio", p.precio, "number") + campo(i, "emoji", "Emoji", p.emoji) +
+        campo(i, "etiqueta", "Etiqueta (Nuevo, Oferta)", p.etiqueta) +
+        campo(i, "imagen", "URL de imagen (opcional)", p.imagen) +
+        campo(i, "variantes", "Variantes separadas por coma", (p.variantes || []).join(", ")) +
+        campo(i, "descripcion", "Descripcion", p.descripcion) +
+        '</div><div class="fila"><button class="btn-borrar" data-del="' + i + '">Eliminar</button></div></div>';
+    }).join("");
+  }
+  function campo(i, k, titulo, v, tipo) {
+    return '<label>' + titulo + '<input data-k="' + k + '" data-i="' + i + '" type="' + (tipo || "text") + '" value="' + esc(v) + '"></label>';
+  }
+
+  document.addEventListener("input", function (e) {
+    var k = e.target.dataset.k, i = e.target.dataset.i;
+    if (k == null) return;
+    var v = e.target.value;
+    if (k === "precio") v = Number(v) || 0;
+    if (k === "variantes") v = v.split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+    items[i][k] = v;
+  });
+  document.addEventListener("click", function (e) {
+    if (e.target.dataset.del != null && confirm("Eliminar este producto?")) { items.splice(+e.target.dataset.del, 1); dibujar(); }
+  });
+  $("#nuevo").addEventListener("click", function () {
+    items.push({ id: "p" + Date.now().toString(36), nombre: "Nuevo producto", categoria: "General", precio: 0, descripcion: "", emoji: "🛍️", imagen: "", variantes: [], etiqueta: "" });
+    dibujar();
+    window.scrollTo(0, document.body.scrollHeight);
+  });
+  $("#restaurar").addEventListener("click", function () { items = JSON.parse(JSON.stringify(PRODUCTOS)); cargarConfig(); dibujar(); });
+
+  function bajar(nombre, texto) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([texto], { type: "text/javascript" }));
+    a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
+  }
+  $("#descargar").addEventListener("click", function () {
+    var c = {};
+    CAMPOS.forEach(function (k) { var v = $("#" + k).value; c[k] = k === "envioGratisDesde" ? Number(v) || 0 : v.trim(); });
+    c.whatsapp = c.whatsapp.replace(/\D/g, "");
+    bajar("config.js", "// CONFIGURACION DE LA TIENDA (generado desde admin.html)\n\nconst CONFIG = " + JSON.stringify(c, null, 2) + ";\n");
+    setTimeout(function () {
+      bajar("productos.js", "// CATALOGO DE PRODUCTOS (generado desde admin.html)\n\nconst PRODUCTOS = " + JSON.stringify(items, null, 2) + ";\n");
+    }, 400);
+  });
+
+  cargarConfig(); dibujar();
+})();
+</script>
+</body>
+</html>
